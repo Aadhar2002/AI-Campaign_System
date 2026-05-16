@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6E Creative Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark">6E</div>
+          <div>
+            <p class="eyebrow">AI campaign portal</p>
+            <h1>6E Creative Studio</h1>
+          </div>
+        </div>
+        <div class="status-pill">
+          <span></span>
+          Ready
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">IndiGo marketing generator</p>
+            <h2>Create social, copywriting, image, and banner assets from one campaign idea.</h2>
+            <p>
+              Choose a service, enter the campaign prompt, and generate production-style creative outputs with
+              platform-specific text, generic imagery, and exportable banner previews.
+            </p>
+          </div>
+          <div class="hero-media" aria-hidden="true">
+            <div class="runway"></div>
+            <div class="plane-card">
+              <span>DEL</span>
+              <strong>6E 2026</strong>
+              <span>BOM</span>
+            </div>
+          </div>
+        </section>
+
+        <nav class="service-tabs" aria-label="Creative services">
+          <button class="tab active" data-tab="social">
+            <span class="tab-icon">#</span>
+            Social media
+          </button>
+          <button class="tab" data-tab="copywriting">
+            <span class="tab-icon">Aa</span>
+            Copywriting
+          </button>
+          <button class="tab" data-tab="banner">
+            <span class="tab-icon">▣</span>
+            Banner
+          </button>
+          <button class="tab" data-tab="image">
+            <span class="tab-icon">◇</span>
+            Image generation
+          </button>
+        </nav>
+
+        <section class="tool-grid">
+          <div class="tool-panel">
+            <form id="social-form" class="service-form active" data-panel="social">
+              <div class="section-heading">
+                <p class="eyebrow">Service 1</p>
+                <h3>Social media generation</h3>
+                <p>Generates different text and a different image for each selected platform.</p>
+              </div>
+
+              <label>
+                Campaign prompt
+                <textarea id="social-prompt" required placeholder="Example: Launch a new direct IndiGo route from Delhi to Bali with introductory fares and a cheerful travel tone."></textarea>
+              </label>
+
+              <fieldset>
+                <legend>Platforms</legend>
+                <div class="checkbox-grid">
+                  <label><input type="checkbox" name="platform" value="instagram" checked /> Instagram</label>
+                  <label><input type="checkbox" name="platform" value="facebook" checked /> Facebook</label>
+                  <label><input type="checkbox" name="platform" value="x" checked /> X</label>
+                  <label><input type="checkbox" name="platform" value="linkedin" checked /> LinkedIn</label>
+                </div>
+              </fieldset>
+
+              <button type="submit">Generate social assets</button>
+            </form>
+
+            <form id="copy-form" class="service-form" data-panel="copywriting">
+              <div class="section-heading">
+                <p class="eyebrow">Service 2</p>
+                <h3>Copywriting generation</h3>
+                <p>Creates detailed marketing copy with headline, body, CTA, variants, and strategic notes.</p>
+              </div>
+
+              <label>
+                Copy prompt
+                <textarea id="copy-prompt" required placeholder="Example: Promote 15% off domestic flights for 48 hours to young professionals planning weekend travel."></textarea>
+              </label>
+
+              <div class="two-col">
+                <label>
+                  Channel
+                  <select id="copy-channel">
+                    <option>Email campaign</option>
+                    <option>Website landing section</option>
+                    <option>App push campaign</option>
+                    <option>SMS sequence</option>
+                  </select>
+                </label>
+                <label>
+                  Tone
+                  <select id="copy-tone">
+                    <option>Professional and warm</option>
+                    <option>Urgent and conversion-focused</option>
+                    <option>Friendly and travel-forward</option>
+                    <option>Premium and polished</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="submit">Generate detailed copy</button>
+            </form>
+
+            <form id="banner-form" class="service-form" data-panel="banner">
+              <div class="section-heading">
+                <p class="eyebrow">Service 3</p>
+                <h3>Banner image generation</h3>
+                <p>Requires both a prompt and image dimensions, then renders a banner image with text in it.</p>
+              </div>
+
+              <label>
+                Banner prompt
+                <textarea id="banner-prompt" required placeholder="Example: Announce new daily flights to Phuket with bright tropical energy and IndiGo brand colors."></textarea>
+              </label>
+
+              <div class="two-col">
+                <label>
+                  Width
+                  <input id="banner-width" type="number" min="320" max="2400" step="1" value="1200" required />
+                </label>
+                <label>
+                  Height
+                  <input id="banner-height" type="number" min="240" max="1600" step="1" value="628" required />
+                </label>
+              </div>
+
+              <label>
+                Banner text
+                <input id="banner-text" type="text" value="New routes now boarding" required />
+              </label>
+
+              <button type="submit">Generate banner image</button>
+            </form>
+
+            <form id="image-form" class="service-form" data-panel="image">
+              <div class="section-heading">
+                <p class="eyebrow">Service 4</p>
+                <h3>Generic image generation</h3>
+                <p>Enter any image idea. The AI turns it into a stronger visual prompt and renders a downloadable image preview.</p>
+              </div>
+
+              <label>
+                Image prompt
+                <textarea id="image-prompt" required placeholder="Example: A futuristic indoor garden cafe at night, glass ceiling, warm lights, people reading, cinematic editorial style."></textarea>
+              </label>
+
+              <div class="two-col">
+                <label>
+                  Style
+                  <select id="image-style">
+                    <option>Photorealistic editorial</option>
+                    <option>Clean vector illustration</option>
+                    <option>Luxury product render</option>
+                    <option>Cinematic concept art</option>
+                    <option>Playful poster art</option>
+                  </select>
+                </label>
+                <label>
+                  Size
+                  <select id="image-size">
+                    <option value="1024x1024">Square 1024 x 1024</option>
+                    <option value="1200x628">Landscape 1200 x 628</option>
+                    <option value="1080x1350">Portrait 1080 x 1350</option>
+                    <option value="1600x900">Wide 1600 x 900</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="submit">Generate image</button>
+            </form>
+          </div>
+
+          <aside class="result-panel">
+            <div class="result-header">
+              <div>
+                <p class="eyebrow">Output</p>
+                <h3 id="result-title">Social media assets</h3>
+              </div>
+              <button id="clear-results" class="ghost-button" type="button">Clear</button>
+            </div>
+            <div id="results" class="results-empty">
+              <p>Generated creative will appear here.</p>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
